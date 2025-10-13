@@ -26,8 +26,8 @@ Bu web sunucu, **1989** portunda çalışır ve herhangi bir web tarayıcıdan e
 
 1. **Projeyi klonlayın veya indirin**
 ```bash
-git clone <repository-url>
-cd simple-web-server
+git clone <https://github.com/fsudesnmz/SimpleWebServer/tree/main>
+cd SimpleWebServer
 ```
 
 2. **Java dosyasını derleyin**

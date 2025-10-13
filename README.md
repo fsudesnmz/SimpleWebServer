@@ -1,89 +1,149 @@
-🌐 Simple Web Server (Java)
+# 🌐 Java Socket ile Basit Web Sunucu
 
-Bu proje, Java Socket Programlama kullanarak geliştirilmiş basit bir web sunucusudur.
-Sunucu, istemciden gelen HTTP isteğini (örneğin tarayıcıdan) alır ve dinamik olarak oluşturulan bir HTML profil sayfası döndürür.
+Java Socket programlama kullanılarak geliştirilmiş basit bir HTTP web sunucusu projesidir. Bu proje, düşük seviyeli ağ programlama kavramlarını ve HTTP protokolünü anlamak için tasarlanmıştır.
 
-🚀 Özellikler
+## 📋 Proje Hakkında
 
-🌍 HTTP 1.1 protokolü ile temel web sunucu işlevi
+Bu web sunucu, **1989** portunda çalışır ve herhangi bir web tarayıcıdan erişilebilir. Sunucu, öğrenci profil bilgilerini içeren özel tasarlanmış bir HTML sayfası sunar.
 
-💻 Socket tabanlı istemci–sunucu iletişimi
+### ✨ Özellikler
 
-🧱 Statik HTML çıktısı üretimi (Java üzerinden dinamik olarak oluşturulur)
+- ✅ Socket programlama ile HTTP isteklerini dinleme
+- ✅ HTTP/1.1 protokolü desteği
+- ✅ Modern ve responsive HTML/CSS tasarımı
+- ✅ Gradient arka plan ve özel stilizasyon
+- ✅ Öğrenci bilgileri, sertifikalar ve hedefler görüntüleme
+- ✅ Her bağlantı için konsol logları
 
-🎨 Modern, responsive ve sade bir HTML & CSS tasarımı
+## 🚀 Kurulum ve Çalıştırma
 
-🧠 Öğrenme amaçlı: Java I/O, TCP bağlantıları, HTTP başlıkları
+### Gereksinimler
 
-🧩 Kullanılan Bileşenler
-Bileşen	Açıklama
-ServerSocket	Belirtilen port üzerinden istemci bağlantılarını dinler.
-Socket	Her yeni istemci bağlantısını temsil eder.
-BufferedReader	İstemciden gelen HTTP isteğini okumak için kullanılır.
-PrintWriter	HTTP başlıklarını ve metin yanıtını istemciye göndermek için kullanılır.
-BufferedOutputStream	HTML içeriğini bayt olarak göndermek için kullanılır.
-StringBuilder	HTML sayfasını dinamik olarak oluşturmak için kullanılır.
-🛠️ Kurulum ve Çalıştırma
-1️⃣ Adım: Projeyi klonla
-git clone https://github.com/kullanici-adi/SimpleWebServer.git
-cd SimpleWebServer
+- Java Development Kit (JDK) 8 veya üzeri
+- Herhangi bir metin editörü veya IDE
 
-2️⃣ Adım: Derle
+### Adımlar
+
+1. **Projeyi klonlayın veya indirin**
+```bash
+git clone <repository-url>
+cd simple-web-server
+```
+
+2. **Java dosyasını derleyin**
+```bash
 javac SimpleWebServer.java
+```
 
-3️⃣ Adım: Çalıştır
+3. **Sunucuyu başlatın**
+```bash
 java SimpleWebServer
+```
 
-4️⃣ Adım: Tarayıcıdan aç
-
-Aşağıdaki adresi ziyaret et:
-
+4. **Tarayıcınızda açın**
+```
 http://localhost:1989
+```
 
-🧠 Çalışma Mantığı
+## 💻 Kullanım
 
-Sunucu, ServerSocket ile 1989 portunda dinlemeye başlar.
+Sunucu başlatıldığında, konsola aşağıdaki gibi bir çıktı verecektir:
 
-Bir tarayıcı bağlantı kurduğunda (Socket), HTTP isteği alınır.
-
-handleClient() metodu, gelen isteği işler ve HTML içeriği oluşturur.
-
-Sunucu, HTTP yanıt başlıklarını ve HTML sayfasını geri gönderir.
-
-Tarayıcı, oluşturulan öğrenci profil sayfasını görüntüler.
-
-🎨 HTML Çıktısı
-
-Sunucu çalıştırıldığında tarayıcıda aşağıdaki gibi bir profil sayfası görüntülenir:
-
-Profil sayfası, Fatma Sude Sönmez’in eğitim bilgileri, ilgi alanları ve sertifikalarını şık bir tasarımla sunar.
-
-🧾 Örnek Konsol Çıktısı
+```
 Web Sunucu başlatılıyor...
 Port: 1989
 Tarayıcınızda http://localhost:1989 adresini ziyaret edin
 Sunucuyu durdurmak için Ctrl+C tuşlarına basın.
+```
 
-Yeni bağlantı: 127.0.0.1 - Sat Oct 11 17:20:30 TRT 2025
+Her yeni bağlantıda şu şekilde log kaydı oluşturulur:
+```
+Yeni bağlantı: 127.0.0.1 - Mon Oct 13 15:30:45 TRT 2025
 İstek: GET / HTTP/1.1
+```
 
-🧩 Öğrenme Kazanımları
+## 📂 Proje Yapısı
 
-Bu proje sayesinde:
+```
+simple-web-server/
+│
+├── SimpleWebServer.java    # Ana sunucu dosyası
+└── README.md               # Proje dokümantasyonu
+```
 
-Java’da TCP Socket programlamayı öğrenebilirsin.
+## 🔧 Kod Yapısı
 
-HTTP isteği ve yanıt yapısını pratikte görebilirsin.
+### Ana Bileşenler
 
-Java I/O sınıflarını etkili şekilde kullanmayı deneyimleyebilirsin.
+- **`main()`**: ServerSocket oluşturur ve istemci bağlantılarını dinler
+- **`handleClient()`**: Her istemci isteğini işler ve HTTP yanıtı gönderir
+- **`generateHTML()`**: Dinamik HTML içeriği oluşturur
 
-Basit bir web sunucunun arka planda nasıl çalıştığını anlayabilirsin.
+### HTTP Yanıt Formatı
 
-📜 Lisans
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Length: [boyut]
+Connection: close
 
-Bu proje MIT Lisansı ile lisanslanmıştır.
-Aşağıdaki izinler geçerlidir:
+[HTML içeriği]
+```
 
-✔️ Kopyalama, değiştirme, birleştirme, yayımlama, dağıtma, alt lisans verme veya satma serbesttir.
+## 🎨 HTML İçeriği
 
-❗ Yazılım “OLDUĞU GİBİ” sunulur, herhangi bir garanti verilmez.
+Sunucu tarafından oluşturulan HTML sayfası şunları içerir:
+
+- **H1 Başlık**: Öğrenci adı (Fatma Sude Sönmez)
+- **H2 Başlık**: Öğrenci numarası (1240505073)
+- **Biyografi**: Kişisel bilgiler ve eğitim durumu
+- **Sertifikalar**: BTK Akademi ve üniversite sertifikaları
+- **İlgi Alanları**: Programlama ve teknoloji ilgi alanları
+- **Hedefler**: Kariyer hedefleri
+
+## 🎓 Eğitim Amaçlı Kullanım
+
+Bu proje, aşağıdaki konuları öğrenmek için idealdir:
+
+- Java Socket programlama
+- TCP/IP iletişimi
+- HTTP protokolü temel yapısı
+- Web sunucu çalışma mantığı
+- HTML/CSS temel tasarım
+
+## ⚙️ Özelleştirme
+
+HTML içeriğini değiştirmek için `generateHTML()` metodundaki StringBuilder içeriğini düzenleyebilirsiniz:
+
+```java
+private static String generateHTML() {
+    StringBuilder html = new StringBuilder();
+    
+    // HTML içeriğinizi buraya ekleyin
+    html.append("<!DOCTYPE html>\n");
+    // ...
+    
+    return html.toString();
+}
+```
+
+Port numarasını değiştirmek için:
+
+```java
+private static final int PORT = 1989; // İstediğiniz port numarası
+```
+
+## 🛡️ Güvenlik Notları
+
+⚠️ **DİKKAT**: Bu proje eğitim amaçlıdır ve üretim ortamında kullanılmamalıdır!
+
+- Güvenlik kontrolü yoktur
+- HTTPS desteği yoktur
+- Statik dosya servisi yoktur
+- Sadece GET isteklerini destekler
+- Eşzamanlı bağlantı yönetimi yoktur
+
+## 📄 Lisans
+
+Bu proje eğitim amaçlı olarak geliştirilmiştir ve serbestçe kullanılabilir.
+---

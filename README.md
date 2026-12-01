@@ -94,8 +94,8 @@ Connection: close
 
 Sunucu tarafından oluşturulan HTML sayfası şunları içerir:
 
-- **H1 Başlık**: Öğrenci adı (Fatma Sude Sönmez)
-- **H2 Başlık**: Öğrenci numarası (1240505073)
+- **H1 Başlık**: Öğrenci adı
+- **H2 Başlık**: Öğrenci numarası
 - **Biyografi**: Kişisel bilgiler ve eğitim durumu
 - **Sertifikalar**: BTK Akademi ve üniversite sertifikaları
 - **İlgi Alanları**: Programlama ve teknoloji ilgi alanları
